@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="會計流程自動化與 AI 協作開發的個人技術作品集。">
+  <title>技術作品集</title>
+  <link rel="icon" type="image/png" href="./assets/images/favicon.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./data/profile.js"></script>
+  <script defer src="./data/projects.js"></script>
+  <script defer src="./js/media.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span data-site-name>技術作品集</span>
+      </a>
+      <nav class="navigation" aria-label="主要導覽">
+        <a href="#projects">專案展示</a>
+        <a href="#about">關於我</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <noscript><p class="container noscript">請啟用 JavaScript 以瀏覽專案資料與操作展示。</p></noscript>
+    <div id="home-view">
+      <section id="home" class="hero" aria-labelledby="hero-title" tabindex="-1">
+        <div class="container hero-layout">
+          <div>
+            <p id="positioning" class="positioning"></p>
+            <h1 id="hero-title"></h1>
+            <p id="hero-subtitle" class="hero-subtitle"></p>
+            <a class="button button-primary" href="#projects">瀏覽專案</a>
+          </div>
+          <img class="hero-art" src="./assets/images/workflow.webp" width="1080" height="660" alt="">
+        </div>
+      </section>
+      <section id="projects" class="container projects-section" aria-labelledby="projects-title" tabindex="-1">
+        <div class="section-heading">
+          <h2 id="projects-title">專案展示</h2>
+          <p>從作業痛點、解決方案到實際操作，了解每個專案的應用方式。</p>
+        </div>
+        <div class="filter-bar">
+          <div id="categories" class="category-list" role="group" aria-label="依專案分類篩選"></div>
+          <label class="search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">搜尋專案</span>
+            <input id="project-search" type="search" placeholder="搜尋專案、分類或技術" autocomplete="off">
+          </label>
+        </div>
+        <p id="result-count" class="visually-hidden" role="status"></p>
+        <div id="project-list" class="project-list"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <p id="empty-message"></p>
+          <button type="button" id="clear-filters" class="button button-outline">清除搜尋與篩選</button>
+        </div>
+      </section>
+      <section id="about" class="about-section" aria-labelledby="about-title" tabindex="-1">
+        <div class="container about-layout">
+          <div>
+            <h2 id="about-title">關於我</h2>
+            <div id="introduction" class="introduction"></div>
+            <div id="profile-links" class="link-list" hidden></div>
+          </div>
+          <dl id="principles" class="principles"></dl>
+        </div>
+      </section>
+    </div>
+    <div id="project-view" hidden></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span data-site-name>技術作品集</span>
+      <a href="#home">回到首頁</a>
+    </div>
+  </footer>
+</body>
+</html>
