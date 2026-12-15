@@ -114,9 +114,15 @@
     }
   }
 
+  // The filter bar has a shorter list than the individual project cards.
+  const hiddenFilterCategories = new Set([
+    "會計自動化", "財稅自動化", "Excel 資料處理", "PDF 資料解析", "傳票自動化", "Excel"
+  ]);
+  const filterCategoryLabels = new Map([["費用攤提", "費用攤提及轉出傳票"]]);
+
   function renderCategories() {
-    for (const name of ["", ...categories()]) {
-      const button = node("button", "", name || "全部");
+    for (const name of ["", ...categories().filter(name => !hiddenFilterCategories.has(name))]) {
+      const button = node("button", "", filterCategoryLabels.get(name) || name || "全部");
       button.type = "button";
       button.value = name;
       button.addEventListener("click", () => {
