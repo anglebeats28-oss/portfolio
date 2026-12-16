@@ -472,5 +472,62 @@ window.portfolioProjects = [
       "src": "./assets/videos/project-ab554354848841a3.mp4",
       "poster": "./assets/images/project-5fd7b350fb184cd1.png"
     }
+  },
+  {
+    "id": "invoice-prefix-export",
+    "title": "統一發票字軌匯出｜年度篩選操作實錄",
+    "summary": "在本機唯讀解析字軌資料庫副本，批次匯出 Excel 與 CSV，並用試算表按年別與期別查閱。",
+    "status": "已錄製展示",
+    "updatedAt": "2026-12-16",
+    "background": "把資料庫內的字軌對照資料整理成可直接查閱的試算表，方便按年度和期別查找。",
+    "solution": "把資料庫副本放入輸入資料夾，執行工具後一次匯出可用年度，再利用試算表篩選。",
+    "architecture": "以 Firebird Embedded 在本機唯讀查詢資料庫副本，再將查詢結果轉為 Excel 與 CSV；不更動原始資料庫。",
+    "categories": [
+      "發票資料"
+    ],
+    "painPoints": [
+      "逐年尋找並整理資料容易重複作業，也不易一眼確認來源版本涵蓋哪些年度。"
+    ],
+    "features": [
+      "自動辨識來源涵蓋年度",
+      "唯讀解析資料庫副本",
+      "批次輸出 Excel 與 CSV"
+    ],
+    "benefits": [
+      "一次取得來源包含的年度資料，減少逐年整理，保留年別、期別與憑證類別以便查閱。"
+    ],
+    "technologies": [
+      "Python",
+      "Firebird Embedded",
+      "Excel（XLSX）與 CSV"
+    ],
+    "inputs": [
+      "統一發票字軌資料庫 BLR_CODES.FDB 的副本"
+    ],
+    "outputs": [
+      "依年別、期別與憑證類別整理的 Excel 活頁簿",
+      "供後續整理的 CSV 檔"
+    ],
+    "validation": [
+      "以檔案雜湊核對原檔與副本，並比對匯出筆數與可用年度。",
+      "此次測試的來源版本包含民國 99 至 116 年，不代表所有歷年資料。"
+    ],
+    "published": true,
+    "order": 60,
+    "workflow": [
+      {
+        "title": "準備副本、批次匯出與查閱",
+        "description": "複製資料庫到 INPUT → 執行匯出 → 開啟 OUTPUT 的活頁簿 → 用年別篩選查看範圍。"
+      }
+    ],
+    "thumbnail": {
+      "src": "./assets/images/project-f61e52c96c744619.png",
+      "alt": "統一發票字軌匯出流程：讀取資料庫、批次匯出、篩選年度。"
+    },
+    "video": {
+      "type": "mp4",
+      "src": "./assets/videos/43-bb092defcc4044d8.mp4",
+      "poster": "./assets/images/project-69cafb34cbd24e22.png"
+    }
   }
 ];
