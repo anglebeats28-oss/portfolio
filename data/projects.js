@@ -541,5 +541,77 @@ window.portfolioProjects = [
       "src": "./assets/videos/43-bb092defcc4044d8.mp4",
       "poster": "./assets/images/project-69cafb34cbd24e22.png"
     }
+  },
+  {
+    "id": "inv-ocr-local-invoice-recognition",
+    "title": "INV-OCR v0.3.9｜本機發票與收據辨識",
+    "summary": "同一頁掃描檔可能混有多種發票與收據。INV-OCR 在本機逐張定位和辨識，將能讀到的欄位寫成 Excel；讀不到或金額不一致的地方明確標記，供會計回看原憑證。",
+    "status": "開發中",
+    "createdAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "version": "v0.3.9",
+    "background": "進項憑證常隨請款資料一起掃描，版型不一致，有時多張憑證還會混在同一頁。",
+    "solution": "先在本機找出各張憑證範圍，再分區辨識與讀取欄位。結果附來源頁次，碰到漏讀或金額衝突先交人工覆核，不直接入帳。",
+    "architecture": "PDF → 頁面定位與分區 → 本機 OCR → 欄位擷取與規則檢查 → Excel 覆核。",
+    "categories": [
+      "發票辨識"
+    ],
+    "painPoints": [
+      "逐張翻 PDF、抄發票號碼與金額，耗時且容易抄到相鄰憑證。",
+      "紙本三聯式與電子發票的欄位位置不同，收據又可能同時印有中文大寫與阿拉伯數字。"
+    ],
+    "features": [
+      "同頁示範電子發票、格式 21 紙本三聯式、三聯式收銀機發票與收據。",
+      "從頁面定位、分區讀取，到輸出每張憑證的 Excel 明細。",
+      "金額缺漏或來源欄位有疑義會標記待覆核，保留回查線索。"
+    ],
+    "benefits": [
+      "讓會計先處理未讀出或不一致的欄位，而不是從每張掃描憑證重新抄寫。"
+    ],
+    "technologies": [
+      "Python",
+      "RapidOCR（本機）",
+      "PDF 與影像前處理",
+      "Excel（XLSX）"
+    ],
+    "inputs": [
+      "多種發票與收據混排的掃描 PDF"
+    ],
+    "outputs": [
+      "Excel 憑證辨識明細，包含來源頁次及待覆核提示"
+    ],
+    "validation": [
+      "影片全程使用虛構憑證，展示同一頁四種憑證的真實程式輸出。",
+      "示範中部分票種的金額欄未讀出，郵資收據的大寫與數字金額不一致，均留待人工覆核。"
+    ],
+    "limitations": [
+      "仍在開發，版面切分、金額欄位與掃描品質都可能影響結果。",
+      "辨識明細不是入帳依據，需人工與原憑證核對；不自動入帳。"
+    ],
+    "published": true,
+    "order": 70,
+    "workflow": [
+      {
+        "title": "放入掃描 PDF",
+        "description": "將同頁混排的發票和收據放進 INPUT。"
+      },
+      {
+        "title": "本機辨識",
+        "description": "定位各張憑證後分開讀取文字及必要欄位。"
+      },
+      {
+        "title": "開啟 Excel 覆核",
+        "description": "確認發票號碼、日期和金額；辨識不到或不一致時回到來源憑證查證。"
+      }
+    ],
+    "thumbnail": {
+      "src": "./assets/images/inv-ocr-v0-3-9-6d75cf6409024963.png",
+      "alt": "INV-OCR 開發中：同頁混合憑證、本機辨識、Excel 人工覆核。"
+    },
+    "video": {
+      "type": "mp4",
+      "src": "./assets/videos/inv-ocr-v0-3-9-21-b1e56046bbd24a6d.mp4",
+      "poster": "./assets/images/inv-ocr-v0-3-9-d5bd448de9244cf8.png"
+    }
   }
 ];
